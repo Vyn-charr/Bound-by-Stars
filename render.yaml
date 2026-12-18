@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: bound-by-stars
+    runtime: docker
+    region: frankfurt
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GAME_PASSWORD
+        sync: false
