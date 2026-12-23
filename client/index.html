@@ -1,0 +1,79 @@
+<!doctype html><html lang="en" class="starting"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bound by Stars v0.0.2</title><style>
+html{background:#030a16}
+html.starting body>*:not(#boot){display:none!important}
+#boot{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;text-align:center;color:#def4ff;background:radial-gradient(ellipse at 50% 56%,#102f4c 0%,#061426 38%,#020711 81%);font:13px "Segoe UI",sans-serif}
+#boot .crest{margin:0 auto 28px;width:56px;height:56px;filter:drop-shadow(0 0 11px #62cfff)}
+#boot h1{font:normal clamp(20px,5vw,56px) Georgia,serif;letter-spacing:.12em;margin:0;color:#effaff}
+#boot small{display:block;color:#95c7eb;font:12px "Segoe UI",sans-serif;letter-spacing:.23em;margin:15px 0 52px}
+#boot .rail{width:min(74vw,356px);height:3px;background:#25425d;margin:auto}
+#boot #fill{height:100%;background:#95ebff;box-shadow:0 0 12px #40bdff;transform-origin:left;transform:scaleX(0);transition:transform .15s linear}
+#boot #status{margin:15px auto 0;letter-spacing:.07em;color:#bad8ef}
+#boot button{margin:18px auto;background:#123454;border:1px solid #76ccff;color:#edfcff;padding:9px 22px;border-radius:5px;cursor:pointer}
+#boot button[hidden]{display:none}
+</style><body><section id="boot">
+<svg class="crest" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="19" fill="none" stroke="#a1ddff" opacity=".56"/><path fill="#edfcff" d="M30 0L34 26 60 30 34 34 30 60 26 34 0 30 26 26Z"/></svg>
+<h1>BOUND BY STARS</h1><small>BUILD 0.0.2</small>
+<div class="rail"><div id="fill"></div></div>
+<div id="status" role="status">Preparing flight…</div><button id="retry" hidden onclick="location.reload()">Retry</button></section><canvas id="sky"></canvas><header><div class="windows"><button id="tq" title="Quests" aria-label="Quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17H6z M9 2h6v4H9z M9 12l2 2 4-5 M9 17h6"/></svg></button><button id="tm" title="Minimap" aria-label="Minimap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-10-10 M18 12a6 6 0 1 1-6-6 M12 12L21 3 M11 12h2"/></svg></button><button id="tradio" title="Sector feed · Event notifications" aria-label="Sector feed"><svg viewBox="0 0 24 24"><path d="M9 21l3-10 3 10 M8 7a6 6 0 0 0 0 8 M16 7a6 6 0 0 1 0 8 M5 4a10 10 0 0 0 0 14 M19 4a10 10 0 0 1 0 14 M11 11h2"/></svg></button><button id="soundTest" title="Laser audio · Preview" aria-label="Laser audio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6"/></svg></button><button id="atlas" title="Galaxy map · M" aria-label="Galaxy map · M"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C-4 12 16-3 21 5S8 26 4 20Z M3 6C8-1 27 15 20 20S-2 12 3 6Z M11 12h2"/></svg></button><button id="enrich" title="Mineral Lab · R" aria-label="Mineral Lab"><svg viewBox="0 0 24 24"><path d="M3 9L8 3H16L21 9L12 21Z M3 9H21 M8 3L9 9L12 21L15 9L16 3"/></svg></button><button id="devButton" aria-label="Developer mode" title="Developer mode · F9"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg></button><button id="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11 M9 4h4v4H9zM14 10h4v4h-4zM6 16h4v4H6z"/></svg></button><button id="tp" title="Ship status" aria-label="Ship status"><svg viewBox="0 0 24 24"><path d="M12 2l9 18-9-5-9 5z M12 2v13"/></svg></button><button id="ts" title="Sector" aria-label="Sector"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9 M2 12h20 M12 3q-9 9 0 18 9-9 0-18"/></svg></button><button id="pilots" title="Pilots" aria-label="Pilots"><svg viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0 M4 21q0-8 8-8t8 8"/></svg></button><button id="help" title="Controls" aria-label="Controls"><svg viewBox="0 0 24 24"><path d="M7 8c0-7 11-7 10 0 0 4-5 3-5 8 M12 19v2"/></svg></button></div></header>
+<div class="panel sector"><button class="dismiss" id="xs" aria-label="Close sector">×</button><div class="caption">Sector</div><b class="gold" id="credits"></b><small class="teal" id="zone"></small><h1 id="name"></h1><small id="danger"></small></div><div class="panel radio"><button class="dismiss" id="xradio" title="Mute event notifications" aria-label="Mute event notifications">×</button><div class="caption">Sector feed</div><div id="band"></div><div id="signal" role="status"></div><div id="orders"></div></div><div class="panel quest"><button class="dismiss" id="xq" aria-label="Close quests">×</button><small class="gold">Quests</small><b id="qname"></b><p id="qtext"></p><div class="line"><i id="qbar"></i></div></div>
+<div class="panel pilot"><button class="dismiss" id="xp" aria-label="Close ship">×</button><div class="caption">Ship</div><div class="row"><button id="face" title="Pilot Profile" class="face"></button><div><small id="pilotname">ASHHARR PILOT</small><b id="craft"></b></div></div><div class="stat">Shield <span id="shield"></span></div><div class="line"><i id="shbar"></i></div><div class="stat">Hull <span id="hull"></span></div><div class="line"><i id="hpbar" style="background:#d5b778"></i></div></div>
+<div class="panel map"><button class="dismiss" id="xm" aria-label="Close minimap">×</button><small class="teal">Minimap</small><canvas id="radar" aria-label="Sector radar" width="736" height="412"></canvas></div><div id="dmz">Demilitarized Zone</div><div id="hint"></div><div id="msg" role="status" aria-live="polite"></div>
+<nav><div id="tray"><button id="prev" aria-label="Previous skills">‹</button><div id="choices"></div><button id="next" aria-label="Next skills">›</button></div><div id="sections"><button id="lasers" title="Lasers" aria-label="Lasers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5 4 5-7-4-3z M11 10l8-8 M15 12l7-7 M3 7l4 1 M16 17l2 4"/></svg></button><button id="missiles" title="Rockets" aria-label="Rockets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14Q8 5 21 3q-1 12-11 14zM8 11L3 13v3l5-1m5 1-2 5H8l1-5M4 20l2-2 M14 9l1 1"/></svg></button><button id="launchers" title="Rocket Launchers" aria-label="Rocket Launchers"><svg viewBox="0 0 24 24"><path d="M3 16V9l2-3 2 3v7zm7-3V5l2-3 2 3v8zm7 3V9l2-3 2 3v7zM5 19v2m7-5v4m7-1v2"/></svg></button><button id="systems" title="Ship systems" aria-label="Ship systems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l8-13 9 13-9-4zM7 21l4-2 4 2"/></svg></button><button id="abilities" title="Ship Abilities" aria-label="Ship Abilities"><svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M8 14l4-6 4 6-4-2Z"/></svg></button><span id="selection"></span></div><div id="quick"><button id="fire"><kbd>1</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0 M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Laser</button><button id="battery" title="Switch laser mode"><kbd>4</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5 4 5-7-4-3z M11 10l8-8 M15 12l7-7 M3 7l4 1 M16 17l2 4"/></svg><span id="batteryname">Red</span></button><button id="rocket"><kbd>2</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14Q8 5 21 3q-1 12-11 14zM8 11L3 13v3l5-1m5 1-2 5H8l1-5M4 20l2-2 M14 9l1 1"/></svg>Missile</button><button id="boost"><kbd>3</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l8 8-8 8m8-16 8 8-8 8"/></svg>Boost</button><button id="use"><kbd>E</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 10-9 10-9-10zM7 12h10M13 8l4 4-4 4"/></svg>Interact</button><button id="hang"><kbd>H</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8l9-5 9 5v12h-5V10H8v10z"/></svg>Hangar</button><button class="extra" id="extra0" title="Assign selected action">+</button><button class="extra" id="extra1" title="Assign selected action">+</button><button class="extra" id="extra2" title="Assign selected action">+</button><button class="extra" id="extra3" title="Assign action"></button></div><button id="fold" title="Fold or expand skill rows">⌄</button></nav><dialog id="dlg"><div id="content"></div><button id="close" class="dismiss" aria-label="Close window">×</button></dialog>
+<section id="ending" aria-live="polite"><h2 id="epitaph"></h2><p id="cause"></p><button id="revive" class="launch">Respawn at Station</button><button id="lostpilots">Select Pilot</button></section><script>
+const flightImages=new Map();
+(async function bootGame(){
+ const status=document.getElementById('status'),fill=document.getElementById('fill');
+ const files=["assets/core-0.webp","assets/core-1.webp","assets/core-2.webp","assets/foundry.webp","assets/ore-bare-0.webp","assets/ore-bare-1.webp","assets/ore-bare-2.webp","assets/ore-bare-3.webp","assets/ore-bare-4.webp","assets/ore-bare-5.webp","assets/ore-bare-6.webp","assets/ore-bare-7.webp","assets/ore-bare-8.webp","assets/ore-bare-9.webp","assets/ore-bare-10.webp","assets/ore-bare-11.webp","assets/freighter.webp","assets/freighter-guns.png","assets/art-01.webp", "assets/art-02.webp", "assets/art-03.webp", "assets/art-09.webp", "assets/art-10.webp", "assets/art-11.webp", "assets/art-12.webp", "assets/art-13.webp", "assets/art-14.webp", "assets/art-15.webp", "assets/art-16.webp", "assets/art-17.webp", "assets/art-18.webp", "assets/art-19.webp", "assets/art-20.webp", "assets/art-21.webp", "assets/art-22.webp", "assets/art-23.webp", "assets/art-24.webp", "assets/art-32.webp", "assets/art-33.webp", "assets/art-34.webp", "assets/art-35.webp", "assets/art-36.webp", "assets/art-37.png", "assets/centauri-22.png", "assets/art-39.webp", "assets/art-40.webp", "assets/art-42.png", "assets/art-43.webp", "assets/art-44.webp", "assets/art-46.png", "assets/art-51.webp", "assets/art-52.webp", "assets/art-53.webp", "assets/art-54.webp", "assets/art-55.webp", "assets/art-56.webp", "assets/art-57.webp", "assets/art-58.webp", "assets/art-59.webp", "assets/art-60.webp", "assets/art-61.webp", "assets/art-62.webp", "assets/art-63.webp", "assets/art-64.webp", "assets/art-65.webp", "assets/nav-0.webp", "assets/nav-1.webp", "assets/nav-2.webp", "assets/nav-3.webp", "assets/nav-4.webp", "assets/nav-5.webp", "assets/nav-6.webp", "assets/nav-7.webp", "assets/nav-8.webp", "assets/ore-spin-0.webp", "assets/ore-spin-1.webp", "assets/ore-spin-10.webp", "assets/ore-spin-11.webp", "assets/ore-spin-2.webp", "assets/ore-spin-3.webp", "assets/ore-spin-4.webp", "assets/ore-spin-5.webp", "assets/ore-spin-6.webp", "assets/ore-spin-7.webp", "assets/ore-spin-8.webp", "assets/ore-spin-9.webp", "assets/side-0-1.webp", "assets/side-0-2.webp", "assets/side-0-3.webp", "assets/side-0-4.webp", "assets/side-1-1.webp", "assets/side-1-2.webp", "assets/side-1-3.webp", "assets/side-1-4.webp", "assets/side-2-1.webp", "assets/side-2-2.webp", "assets/side-2-3.webp", "assets/side-2-4.webp", "assets/side-3-1.webp", "assets/side-3-2.webp", "assets/side-3-3.webp", "assets/side-3-4.webp", "assets/side-4-1.webp", "assets/side-4-2.webp", "assets/side-4-3.webp", "assets/side-4-4.webp", "assets/side-5-1.webp", "assets/side-5-2.webp", "assets/side-5-3.webp", "assets/side-5-4.webp", "assets/side-6-1.webp", "assets/side-6-2.webp", "assets/side-6-3.webp", "assets/side-6-4.webp", "assets/side-7-1.webp"];
+ const modules=["scenery", "galaxy", "encounters", "entities", "npc", "ferium", "jumpgate", "minimap", "radio", "audio", "weapons", "sprites", "sky", "ships", "effects", "failure", "profile", "minerals", "fitting", "contracts", "population", "district", "patrols", "freighter", "friendly", "targeting", "jump", "menus", "controls", "simulation", "renderer", "pilots", "windows", "skillbar", "devtools", "game"];
+ const total=files.length+5+4+modules.length;
+ let done=0,aborted=false;
+ function progress(){
+  if(aborted)return;
+  const ratio=++done/total;
+  fill.style.transform='scaleX('+ratio+')';
+  status.textContent='Loading assets · '+Math.floor(100*ratio)+'%';
+ }
+ function waitFor(item,url,start){
+  return new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>fail(),90000);
+   function fail(){clearTimeout(timeout);reject(new Error(url))}
+   item.onerror=fail;
+   item.onload=()=>{clearTimeout(timeout);resolve()};
+   start()
+  })
+ }
+ async function code(url){
+  const css=url.endsWith('.css'),el=document.createElement(css?'link':'script');
+  if(css){el.rel='stylesheet';el.href=url}else el.src=url;
+  await waitFor(el,url,()=>document.head.append(el));
+  progress()
+ }
+ async function image(src){
+  const im=new Image();
+  im.decoding='async';
+  await waitFor(im,src,()=>{im.src=src});
+  if(im.decode)await im.decode();
+  if(!im.naturalWidth)throw Error(src);
+  flightImages.set(src,im);progress()
+ }
+ async function worker(){
+  while(files.length&&!aborted)await image(files.shift())
+ }
+ try{
+  await Promise.all([code('style.css'),code('assets/surfaces.js'),code('rules.js'),code('network.js'),
+    ...Array.from({length:6},worker)]);
+  for(const src of [art04,art05,art06,art07,art08])await image(src);
+  for(const name of modules)await code(name+'.js');
+  if(typeof beginFlight!=='function')throw Error('game.js');
+  document.documentElement.classList.remove('starting');
+  preparePort();centauriSky();warmFlight();layout();beginFlight();
+  document.getElementById('boot').remove()
+ }catch(error){
+  aborted=true;
+  document.documentElement.classList.add('starting');
+  status.textContent='Could not load game resources.';
+  document.getElementById('retry').hidden=false;
+  console.error('Load failed',String(error).slice(0,130))
+ }
+})();
+</script></body></html>
